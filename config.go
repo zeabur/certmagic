@@ -1047,6 +1047,10 @@ func (cfg *Config) renewCert(ctx context.Context, name string, force, interactiv
 func (cfg *Config) generateCSR(privateKey crypto.PrivateKey, sans []string, useCN bool) (*x509.CertificateRequest, error) {
 	csrTemplate := new(x509.CertificateRequest)
 
+	if useCN {
+		csrTemplate.Subject.Country = []string{"NO"}
+	}
+
 	for _, name := range sans {
 		// identifiers should be converted to punycode before going into the CSR
 		normalizedName, err := idna.ToASCII(name)
