@@ -1046,10 +1046,7 @@ func (cfg *Config) renewCert(ctx context.Context, name string, force, interactiv
 // generateCSR generates a CSR for the given SANs. If useCN is true, CommonName will get the first SAN (TODO: this is only a temporary hack for ZeroSSL API support).
 func (cfg *Config) generateCSR(privateKey crypto.PrivateKey, sans []string, useCN bool) (*x509.CertificateRequest, error) {
 	csrTemplate := new(x509.CertificateRequest)
-
-	if useCN {
-		csrTemplate.Subject.Country = []string{"US"}
-	}
+	csrTemplate.Subject.Country = []string{"US"}
 
 	for _, name := range sans {
 		// identifiers should be converted to punycode before going into the CSR
