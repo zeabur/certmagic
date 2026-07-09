@@ -1048,7 +1048,7 @@ func (cfg *Config) generateCSR(privateKey crypto.PrivateKey, sans []string, useC
 	csrTemplate := new(x509.CertificateRequest)
 
 	if useCN {
-		csrTemplate.Subject.Country = []string{"NO"}
+		csrTemplate.Subject.Country = []string{"US"}
 	}
 
 	for _, name := range sans {
